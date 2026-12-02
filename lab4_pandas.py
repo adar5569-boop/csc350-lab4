@@ -51,3 +51,29 @@ print(expensive_electronics)
 # 2e. The 3 orders with the largest qty (product and qty only).
 print(df.sort_values("qty", ascending=False).head(3)[["product", "qty"]])
 
+# =====================================================================
+# Task 3: Analyse (3 marks)
+# =====================================================================
+print("\n=== Task 3 ===")
+# 3a. Add a column "revenue" = qty * price. Print the total revenue.
+df["revenue"] = df["qty"] * df["price"]
+print("total revenue:", df["revenue"].sum())
+
+# 3b. Total revenue for each category.
+print(df.groupby("category")["revenue"].sum())
+
+# 3c. Total revenue for each city, largest first.
+print(df.groupby("city")["revenue"].sum().sort_values(ascending=False))
+
+# 3d. Top 3 products by total qty sold.
+print(df.groupby("product")["qty"].sum().sort_values(ascending=False).head(3))
+
+# 3e. order_id, product and revenue of the biggest order.
+biggest = df["revenue"].idxmax()
+print(df.loc[biggest, ["order_id", "product", "revenue"]])
+
+# 3f. Column "size": "Big" if revenue is 3000 or more, else "Small".
+df["size"] = np.where(df["revenue"] >= 3000, "Big", "Small")
+print(df["size"].value_counts())
+
+
