@@ -76,4 +76,30 @@ print(df.loc[biggest, ["order_id", "product", "revenue"]])
 df["size"] = np.where(df["revenue"] >= 3000, "Big", "Small")
 print(df["size"].value_counts())
 
+# =====================================================================
+# Task 4: Clean messy data (2.5 marks)
+# =====================================================================
+print("\n=== Task 4 ===")
+# 4a. Read sales_messy.csv into m. Print missing values per column.
+m = pd.read_csv("sales_messy.csv")
+print(m.isna().sum())
 
+# 4b. Remove duplicate rows.
+m = m.drop_duplicates()
+
+# 4c. Fix the city names: remove extra spaces and use Title Case.
+m["city"] = m["city"].str.strip().str.title()
+
+# 4d. Convert qty to numbers; anything that is not a number becomes NaN.
+m["qty"] = pd.to_numeric(m["qty"], errors="coerce")
+
+# 4e. Fill missing prices with the MEDIAN price.
+m["price"] = m["price"].fillna(m["price"].median())
+
+# 4f. Drop rows that still have missing values. Print m and its shape.
+m = m.dropna()
+print(m)
+print(m.shape)
+
+# 4g. Save the result as sales_clean.csv without the index.
+m.to_csv("sales_clean.csv", index=False)
