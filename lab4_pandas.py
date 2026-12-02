@@ -28,3 +28,26 @@ print(df.describe().round(1))
 
 # 1d. Print how many DIFFERENT products there are.
 print("different products:", df["product"].nunique())
+
+# =====================================================================
+# Task 2: Select, filter, sort (2.5 marks)
+# =====================================================================
+print("\n=== Task 2 ===")
+# 2a. Only the product and qty columns, first 3 rows.
+print(df[["product", "qty"]].head(3))
+
+# 2b. The city of the row with label 3 (use loc).
+print(df.loc[3, "city"])
+
+# 2c. All orders from Lahore.
+lahore = df[df["city"] == "Lahore"]
+print(lahore)
+
+# 2d. Product, city and price of Electronics orders with price above 1000.
+expensive_electronics = df[(df["category"] == "Electronics") &
+                           (df["price"] > 1000)][["product", "city", "price"]]
+print(expensive_electronics)
+
+# 2e. The 3 orders with the largest qty (product and qty only).
+print(df.sort_values("qty", ascending=False).head(3)[["product", "qty"]])
+
